@@ -65,6 +65,29 @@ describe("firmwareGate", () => {
     expect(g.willUpdate).toBeUndefined();
   });
 
+  it("blocks a CANedge3 GNSS update that skips a mandatory step", () => {
+    const d = makeDeviceJson({ id: "AABBCCDD", type: DEVICE_FAMILIES["CANedge3 GNSS"].type, rev: "01.08" });
+    d.fw_ver = "01.08.02";
+    const g = firmwareGate(d, fw("CANedge3 GNSS", "01.09.02"));
+    expect(g.reason).toMatch(/must first be updated to firmware 01\.08\.05/);
+    expect(g.willUpdate).toBeUndefined();
+  });
+
+  it("blocks a CANedge3 GNSS patch-level downgrade", () => {
+    const d = makeDeviceJson({ id: "AABBCCDD", type: DEVICE_FAMILIES["CANedge3 GNSS"].type, rev: "01.09" });
+    d.fw_ver = "01.09.02";
+    const g = firmwareGate(d, fw("CANedge3 GNSS", "01.09.01"));
+    expect(g.reason).toMatch(/cannot be downgraded/);
+  });
+
+  it("migrates a CANedge3 GNSS that is on the mandatory step", () => {
+    const d = makeDeviceJson({ id: "AABBCCDD", type: DEVICE_FAMILIES["CANedge3 GNSS"].type, rev: "01.08" });
+    d.fw_ver = "01.08.05";
+    const g = firmwareGate(d, fw("CANedge3 GNSS", "01.09.02"));
+    expect(g.willUpdate).toBe(true);
+    expect(g.willMigrate).toBe(true);
+  });
+
   it("blocks a device whose config revision is unsupported", () => {
     const g = firmwareGate(dev("01.06"), fw("CANedge2", "01.09.02"));
     expect(g.reason).toBeDefined();

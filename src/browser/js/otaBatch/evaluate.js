@@ -10,6 +10,7 @@
 import { editorActions } from "config-editor-base";
 import { encryptionFields, migration } from "config-editor-tools";
 import { SUPPORTED_REVISIONS, STALE_HEARTBEAT_MS } from "./constants";
+import { checkFwPath } from "./fwPaths";
 import { classifyCurrentEncryption } from "../encryptionLock";
 
 export { classifyCurrentEncryption };
@@ -441,6 +442,9 @@ export const firmwareGate = (deviceJson, firmware) => {
   if (deviceJson.fw_ver && deviceJson.fw_ver === firmware.fwVer) {
     return { willUpdate: false };
   }
+
+  const fwPath = checkFwPath(firmware.deviceType, deviceJson.fw_ver, firmware.fwVer);
+  if (fwPath) return fwPath;
 
   // migration decision is on the 2-part revision only (patch never changes the schema)
   const cmp = migration.compareRevisions(firmware.revision, deviceJson.cfg_ver);

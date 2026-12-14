@@ -647,7 +647,7 @@ export const downloadNewConfig = (deviceId) => {
     // ephemeral key. The submission re-encrypts with another fresh key
     // (structure and fields identical, ciphertexts differ)
     if (!deviceJson) return Promise.resolve();
-    return buildEncryptedConfig(base, deviceJson.kpub, null)
+    return buildEncryptedConfig(base, deviceJson.kpub, null, deviceJson.cfg_ver)
       .then((result) => {
         downloadJsonFile(fileName, result.text);
       })
@@ -679,7 +679,7 @@ export const buildEncryptedPreview = (deviceId) => {
     ) {
       return Promise.resolve(null);
     }
-    return buildEncryptedConfig(mergedResult.merged, deviceJson.kpub, null).then(
+    return buildEncryptedConfig(mergedResult.merged, deviceJson.kpub, null, deviceJson.cfg_ver).then(
       (result) => result.text
     );
   };

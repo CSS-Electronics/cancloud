@@ -457,7 +457,7 @@ const submitDevice = async (dispatch, getState, deviceId, token) => {
   if (willEncrypt) {
     // fresh analysis + fresh ephemeral key PER DEVICE, on the POST-merge config
     mergedText = (
-      await buildEncryptedConfig(base, deviceJson.kpub, validator)
+      await buildEncryptedConfig(base, deviceJson.kpub, validator, deviceJson.cfg_ver)
     ).text;
   } else {
     mergedText = result.mergedText;

@@ -118,7 +118,8 @@ if (!["perf", "real"].includes(PROFILE)) usage("unknown profile: " + PROFILE);
 // files and a schema object in every folder.
 
 const COHORTS = [
-  { name: "CE2-0109", share: 0.4, family: "CANedge2", type: "0000001F", revision: "01.09", fwVer: "01.09.03" },
+  { name: "CE2-0110", share: 0.1, family: "CANedge2", type: "0000001F", revision: "01.10", fwVer: "01.10.01" },
+  { name: "CE2-0109", share: 0.3, family: "CANedge2", type: "0000001F", revision: "01.09", fwVer: "01.09.03" },
   { name: "CE2-0108", share: 0.2, family: "CANedge2", type: "0000001F", revision: "01.08", fwVer: "01.08.05" },
   { name: "CE2-0107", share: 0.15, family: "CANedge2", type: "0000001F", revision: "01.07", fwVer: "01.07.03" },
   { name: "CE3G-0109", share: 0.15, family: "CANedge3 GNSS", type: "0000007D", revision: "01.09", fwVer: "01.09.02" },

@@ -13,8 +13,9 @@ export const ENC_INVALID =
 
 // base = the POST-merge config object. `validator` is the submit-only gate;
 // previews pass null so they inform rather than refuse.
-export const buildEncryptedConfig = async (base, kpub, validator) => {
-  const analysis = encryptionFields.analyzeConfigEncryption(base);
+// revision (device.json cfg_ver) selects the encrypted length limits, same as assessEncryption
+export const buildEncryptedConfig = async (base, kpub, validator, revision) => {
+  const analysis = encryptionFields.analyzeConfigEncryption(base, revision);
   if (!analysis.ok) {
     throw new Error(ENC_STALE);
   }

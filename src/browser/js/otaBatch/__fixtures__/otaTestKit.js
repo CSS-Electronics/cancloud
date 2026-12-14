@@ -22,7 +22,7 @@ export const DEVICE_FAMILIES = {
 };
 
 // revisions supported by the batch tool (== AUTO_ENCRYPTION_SUPPORTED_REVISIONS)
-export const MATRIX_REVISIONS = ["01.07", "01.08", "01.09"];
+export const MATRIX_REVISIONS = ["01.07", "01.08", "01.09", "01.10"];
 
 // [device, revision] permutations for describe.each
 export const MATRIX = [];

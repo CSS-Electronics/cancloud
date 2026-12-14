@@ -101,6 +101,16 @@ describe("evaluateDevice firmware run (real CANedge2 schema)", () => {
     expect(compileValidator(loadSchema("CANedge2", "01.08"))(result.merged)).toBe(true);
   });
 
+  it("migrates a clean 01.09 config to a valid 01.10 config (FW 01.10)", () => {
+    const result = evaluateDevice(
+      makeInput(makeCleanBaseline("CANedge2", "01.09"), "01.09", makeFirmware("01.10"))
+    );
+    expect(result.status).toBe("eligible");
+    expect(result.fw).toMatchObject({ willMigrate: true, fromRevision: "01.09", toRevision: "01.10" });
+    expect(result.targetName).toBe("config-01.10.json");
+    expect(compileValidator(loadSchema("CANedge2", "01.10"))(result.merged)).toBe(true);
+  });
+
   it("a device already on the exact target firmware is shown but not selectable", () => {
     const result = evaluateDevice(
       makeInput(

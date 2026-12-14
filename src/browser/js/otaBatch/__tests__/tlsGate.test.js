@@ -39,7 +39,7 @@ const makeInput = (deviceOverrides = {}, inputOverrides = {}) => {
 };
 
 describe("tlsGate", () => {
-  it.each(["01.07", "01.08", "01.09"])(
+  it.each(["01.07", "01.08", "01.09", "01.10"])(
     "allows a device on firmware revision %s",
     (rev) => {
       expect(tlsGate(makeDeviceJson({ fw_ver: rev + ".03" }))).toEqual({

@@ -323,7 +323,7 @@ const assessEncryption = (config, deviceJson, revision) => {
     detectDeviceTypeFromConfig
   } = encryptionFields;
 
-  const analysis = analyzeConfigEncryption(config);
+  const analysis = analyzeConfigEncryption(config, revision);
   const checks = analysis.checks;
   const fileCheck = validateDeviceFile(
     deviceJson,

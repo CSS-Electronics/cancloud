@@ -50,17 +50,19 @@ if (newsJson) {
   );
 }
 
+const demoCredentialModules = import.meta.glob("../../schema/demo-credentials.json", {
+  eager: true,
+});
+
 export class Login extends React.Component {
   constructor(props) {
     super(props);
 
-    // demo-credentials.json is gitignored and may be absent - the eager glob
-    // yields {} in that case (replaces the old try/catch require)
-    const demoModules = import.meta.glob("../../schema/demo-credentials.json", {
-      eager: true,
-    });
-    const demo = (demoModules["../../schema/demo-credentials.json"] || {})
-      .default;
+    // demo-credentials.json is gitignored and may be absent (glob yields {});
+    // gated on demoMode so non-demo builds tree-shake the credentials out
+    const demo = demoMode
+      ? (demoCredentialModules["../../schema/demo-credentials.json"] || {}).default
+      : null;
 
     if (demoMode && demo) {
       this.state = demo.demoCredentials;

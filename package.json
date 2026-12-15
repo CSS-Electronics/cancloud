@@ -1,6 +1,6 @@
 {
   "name": "cancloud",
-  "version": "07.01.01",
+  "version": "07.01.02",
   "description": "CANcloud - browser based telematics platform for the CANedge",
   "main": "index.js",
   "license": "ISC",

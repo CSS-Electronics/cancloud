@@ -50,8 +50,8 @@ describe("firmwareGate", () => {
     expect(g.targetConfigName).toBe("config-01.09.json");
   });
 
-  it("migrates a 01.09 config up to 01.10 (FW 01.10.01)", () => {
-    const g = firmwareGate(dev("01.09", "03"), fw("CANedge2", "01.10.01"));
+  it("migrates a 01.09 config up to 01.10 (FW 01.10.02)", () => {
+    const g = firmwareGate(dev("01.09", "03"), fw("CANedge2", "01.10.02"));
     expect(g.willUpdate).toBe(true);
     expect(g.willMigrate).toBe(true);
     expect(g.fromRevision).toBe("01.09");

@@ -47,7 +47,7 @@ describe("sortRows", () => {
 
   it("sorts firmware versions in string order (zero-padded)", () => {
     const rows = [
-      row("A", { fwVer: "01.10.01" }),
+      row("A", { fwVer: "01.10.02" }),
       row("B", { fwVer: "01.07.07" }),
       row("C", { fwVer: "01.09.00" })
     ];

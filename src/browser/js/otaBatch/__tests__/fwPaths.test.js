@@ -6,7 +6,7 @@ describe("cmpFwVer", () => {
   it("compares MM.mm.pp numerically", () => {
     expect(cmpFwVer("01.08.05", "01.08.05")).toBe(0);
     expect(cmpFwVer("01.08.02", "01.08.05")).toBe(-1);
-    expect(cmpFwVer("01.10.01", "01.09.09")).toBe(1);
+    expect(cmpFwVer("01.10.02", "01.09.09")).toBe(1);
   });
 });
 
@@ -30,7 +30,7 @@ describe("checkFwPath (CANedge3 GNSS)", () => {
     ["01.07.07", "01.09.01", "01.08.05"],
     ["01.08.02", "01.09.02", "01.08.05"],
     ["01.09.01", "01.09.04", "01.09.02"],
-    ["01.08.05", "01.10.01", "01.09.02"]
+    ["01.08.05", "01.10.02", "01.09.02"]
   ])("blocks %s -> %s (skips %s)", (from, to, step) => {
     const r = checkFwPath(CE3G, from, to);
     expect(r.reason).toContain("Mandatory update step");
